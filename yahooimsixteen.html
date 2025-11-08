@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A gathering on The Sands</title>
+  <style>
+    /* Import Dune Rise font */
+    @import url('https://fonts.cdnfonts.com/css/dune-rise');
+
+    :root{
+      --sand1: #cf9f6b;
+      --sand2: #b88357;
+      --dune-dark: #0f1220;
+      --accent: rgba(255,200,120,0.08);
+      --glass: rgba(10,8,12,0.55);
+      --text: #efe6dc;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:"Times New Roman", Times, serif;
+      background:#05060a;
+      color:var(--text);
+      overflow:hidden;
+    }
+    .bg{
+      position:fixed;
+      inset:0;
+      background:linear-gradient(180deg,#0b0c10 0%, #1a1320 35%, #3b2b1a 65%, #f8e6d6 100%);
+      filter:contrast(1.05) saturate(.95);
+      z-index:0;
+    }
+    .haze{
+      position:fixed;
+      left:-10%;
+      top:10%;
+      width:120%;height:90%;
+      background:radial-gradient(40% 30% at 10% 20%, rgba(255,185,120,0.06), transparent 10%),
+                 radial-gradient(30% 20% at 90% 80%, rgba(200,150,90,0.04), transparent 12%);
+      mix-blend-mode:screen;
+      z-index:1;
+      pointer-events:none;
+    }
+    .sand-particle{
+      position:fixed;
+      top:-5%;
+      width:6px;height:6px;
+      border-radius:50%;
+      background:var(--sand1);
+      opacity:0.9;
+      filter:blur(.2px);
+      z-index:1;
+    }
+    .hero{
+      position:relative;
+      z-index:2;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      padding:48px 20px 24px;
+      height:100vh;
+      box-sizing:border-box;
+    }
+    .title-wrap{
+      max-width:1100px;
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:center;
+    }
+    .title-big{
+      font-size:46px;
+      letter-spacing:8px;
+      text-transform:uppercase;
+      font-family:'Dune Rise', sans‑serif;
+      font-weight:700;
+      color:var(--text);
+      text-align:center;
+      text-shadow:0 8px 30px rgba(0,0,0,0.6);
+      margin:0;
+    }
+    .subtitle{
+      font-size:16px;
+      color:rgba(239,230,220,0.9);
+      letter-spacing:2px;
+    }
+    .info-panel{
+      margin-top:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));
+      border-left:4px solid rgba(255,220,140,0.14);
+      width:min(900px,92%);
+      padding:26px;
+      border-radius:10px;
+      backdrop-filter:blur(6px);
+      box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      color:var(--text);
+    }
+    .info-block h3{
+      margin:0;
+      font-size:13px;
+      color:#ffd9a6;
+      letter-spacing:1px;
+    }
+    .info-block p{
+      margin:6px 0 0;
+      font-size:16px;
+      color:rgba(239,230,220,0.95);
+      line-height:1.4;
+    }
+    .panel-full{grid-column:1/-1}
+    .cta-row{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:center;
+      margin-top:22px;
+      grid-column:1/-1;
+    }
+    .btn{
+      padding:12px 18px;
+      border-radius:8px;
+      background:linear-gradient(90deg,#c89a6e,#f5d3a0);
+      color:#2b1a0f;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow:0 8px 20px rgba(200,140,80,0.14);
+    }
+    .btn-ghost{
+      padding:10px 14px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.06);
+      color:rgba(239,230,220,0.95);
+      background:transparent;
+      text-decoration:none;
+    }
+    .muted{
+      color:rgba(239,230,220,0.7);
+      font-size:13px;
+      text-align:center;
+      margin-top:14px;
+    }
+    footer{
+      position:relative;
+      z-index:2;
+      display:flex;
+      justify-content:center;
+      padding:18px 20px;
+      color:rgba(239,230,220,0.75);
+      font-size:13px;
+    }
+    @media(max-width:720px){
+      .title-big{font-size:28px;letter-spacing:3px}
+      .info-panel{grid-template-columns:1fr}
+      .hero{padding-top:36px}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="haze"></div>
+
+  <div id="hero" class="hero" role="main" aria-label="Aradhna Dune themed invitation">
+    <div class="title-wrap">
+      <h1 class="title-big">ARRAKIS — Celebration</h1>
+      <div class="subtitle">A gathering on the sands — Aradhna's 16th Birthday</div>
+
+      <div class="info-panel" role="region" aria-label="Invitation details">
+        <div class="info-block">
+          <h3>Date</h3>
+          <p>Saturday, 22 November 2025</p>
+        </div>
+        <div class="info-block">
+          <h3>Time</h3>
+          <p>6:00 PM — 9:00 PM</p>
+        </div>
+        <div class="info-block panel-full">
+          <h3>Venue</h3>
+          <p>Mauj Bangsar, No. 21‑G (Ground Floor), Jalan Telawi 2,<br>Bangsar, 59100 Kuala Lumpur,<br>Wilayah Persekutuan Kuala Lumpur</p>
+        </div>
+        <div class="info-block">
+          <h3>RSVP</h3>
+          <p><a href="tel:0123359059" style="color:inherit;text-decoration:none;font-weight:700">012‑335‑9059</a></p>
+        </div>
+        <div class="info-block">
+          <h3>Dress</h3>
+          <p>Still suits and Jubba cloaks</p>
+        </div>
+
+        <div class="cta-row panel-full">
+          <a class="btn" href="tel:0123359059">Confirm Attendance</a>
+          <a class="btn-ghost" href="#" onclick="copyInvite(event)">Copy Invite Link</a>
+        </div>
+      </div>
+
+      <div class="muted">Please RSVP by 15th November 2025 • Let the spice flow </div>
+    </div>
+  </div>
+
+  <footer>Questions? Contact: 012‑335‑9059</footer>
+
+  <script>
+    function copyInvite(e){
+      e.preventDefault();
+      navigator.clipboard?.writeText(window.location.href || 'Aradhna - Arrakis Invitation')
+        .then(()=>alert('Invite link copied to clipboard!'))
+        .catch(()=>alert('Copy failed — share the file directly.'));
+    }
+    const sandColors = ['#e6caa0','#cf9f6b','#b88357','#d9b37a'];
+    const num = 80;
+    for(let i=0;i<num;i++){
+      const el = document.createElement('div');
+      el.className='sand-particle';
+      const size = 2 + Math.random()*7;
+      el.style.width = el.style.height = size+'px';
+      el.style.left = Math.random()*110+'%';
+      el.style.top = (Math.random()*110 -10)+'%';
+      el.style.background = sandColors[Math.floor(Math.random()*sandColors.length)];
+      el.style.opacity = 0.4 + Math.random()*0.7;
+      const duration = 8 + Math.random()*18;
+      const driftX = (Math.random()*60 -30);
+      const driftY = (50 + Math.random()*200);
+      el.animate([
+        { transform:'translate3d(0,0,0) rotate(0deg)', opacity: el.style.opacity },
+        { transform:`translate3d(${driftX}px, ${driftY}px, 0) rotate(${360+Math.random()*720}deg)`, opacity:0 }
+      ], {duration: duration*1000, iterations: Infinity, delay: Math.random()*3000});
+      document.body.appendChild(el);
+    }
+    document.addEventListener('mousemove',(e)=>{
+      const px = (e.clientX / window.innerWidth - 0.5)*30;
+      const py = (e.clientY / window.innerHeight - 0.5)*18;
+      const bgEl = document.querySelector('.bg');
+      const hazeEl = document.querySelector('.haze');
+      if(bgEl) bgEl.style.transform=`translate3d(${px}px, ${py}px, 0)`;
+      if(hazeEl) hazeEl.style.transform=`translate3d(${px*0.6}px, ${py*0.6}px, 0)`;
+    });
+  </script>
+</body>
+</html>
+
